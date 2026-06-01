@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOLUNA · 차량용 PCM 냉각 썬쉐이드 | 와디즈 펀딩</title>
+<meta name="description" content="가리기만 하는 썬쉐이드는 그만. 펼치는 순간 차 안을 6~8℃ 식혀주는 차량용 PCM 냉각 썬쉐이드, 솔루나.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOLUNA · 차량용 PCM 냉각 썬쉐이드">
+<meta property="og:description" content="잠깐 두고 내린 5분, 우리 아이에겐 40℃. 펼치는 순간 차 안을 6~8℃ 식혀주는 냉각 썬쉐이드.">
+<meta property="og:image" content="https://jeongminidayo.github.io/soluna-funding/og-image.jpg">
+<meta property="og:url" content="https://jeongminidayo.github.io/soluna-funding/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101A2E; --navy2:#18253F; --blue:#4EA8DE; --blue-deep:#2E6FB5;
+  --ice:#BFE3F2; --ice-soft:#EAF6FB; --sun:#FF7A33; --amber:#FFB23E;
+  --cream:#FFF6EC; --ink:#161B26; --paper:#FFFFFF; --mist:#F3F6FA;
+  --line:#E7ECF2; --muted:#6A7486;
+  --display:'Black Han Sans',sans-serif;
+  --serif:'Gowun Batang',serif;
+  --body:'Pretendard','Pretendard Variable',sans-serif;
+  --maxw:760px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{position:relative}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+h2.head{font-family:var(--body);font-weight:800;font-size:clamp(26px,5.4vw,40px);line-height:1.28;letter-spacing:-.02em}
+.lead{font-size:clamp(16px,2.4vw,18px);color:var(--muted);margin-top:14px}
+.big{font-family:var(--display);letter-spacing:.01em}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ===== top announce bar ===== */
+.announce{background:var(--navy);color:#cfe6f5;text-align:center;font-size:13px;font-weight:600;padding:9px 16px;letter-spacing:.01em}
+.announce b{color:var(--amber)}
+
+/* ===== HERO ===== */
+.hero{background:
+   radial-gradient(120% 80% at 50% -10%, rgba(255,138,66,.35), transparent 60%),
+   radial-gradient(90% 70% at 80% 10%, rgba(78,168,222,.22), transparent 55%),
+   linear-gradient(180deg,#0C1424 0%, #101A2E 55%, #16233B 100%);
+  color:#fff;padding:64px 0 78px;text-align:center;overflow:hidden}
+.emblem{width:96px;height:96px;margin:0 auto 26px;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.brand-logo{font-family:var(--display);font-size:34px;letter-spacing:.22em;padding-left:.22em;color:#fff;margin-bottom:6px}
+.brand-tag{font-family:var(--serif);font-style:italic;color:var(--ice);font-size:15px;letter-spacing:.02em;margin-bottom:40px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,8vw,62px);line-height:1.16;letter-spacing:-.01em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hero h1 .hot{color:var(--amber)}
+.hero .sub{margin:24px auto 0;max-width:520px;color:#d7e2ef;font-size:clamp(15px,2.6vw,18px);font-weight:500}
+.hero .sub b{color:#fff;border-bottom:2px solid var(--blue);padding-bottom:1px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#eaf4fb;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px}
+.scroll-hint{margin-top:46px;color:#8fa6c0;font-size:12px;letter-spacing:.2em}
+.scroll-hint span{display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--blue),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ===== DATA (heat) ===== */
+.heat{background:linear-gradient(180deg,#16233B 0%, #FFF6EC 22%, #FFF1E0 100%);padding:74px 0 80px}
+.heat .eyebrow{background:#FFE2C7;color:#C2541C}
+.thermo-row{display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center;margin-top:40px;background:#fff;border:1px solid #F2DEC9;border-radius:24px;padding:30px 26px;box-shadow:0 24px 60px -36px rgba(192,84,28,.5)}
+.thermo{width:64px;height:230px;margin:0 auto;position:relative}
+.thermo .tube{position:absolute;left:50%;top:0;transform:translateX(-50%);width:26px;height:200px;background:#F0E2D2;border-radius:999px;overflow:hidden}
+.thermo .fill{position:absolute;bottom:0;left:0;width:100%;height:0;background:linear-gradient(180deg,#FF5A2C,#FFB23E);transition:height 1.6s cubic-bezier(.3,.7,.2,1)}
+.thermo.in .fill{height:88%}
+.thermo .bulb{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#FF5A2C,#E23B12)}
+.timeline{display:flex;flex-direction:column;gap:13px}
+.tl{display:grid;grid-template-columns:78px 1fr 70px;align-items:center;gap:12px;font-weight:700}
+.tl small{color:var(--muted);font-weight:600}
+.tl .bar{height:14px;border-radius:999px;background:#F1E3D4;overflow:hidden}
+.tl .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FFB23E,#FF5A2C);transition:width 1.3s cubic-bezier(.3,.7,.2,1)}
+.tl.in .bar i{width:var(--w)}
+.tl .t{text-align:right;font-family:var(--display);color:#E2480F;font-size:19px}
+.flip{margin:42px auto 0;max-width:540px;text-align:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:34px 28px;box-shadow:0 30px 60px -30px rgba(16,26,46,.7)}
+.flip .k{font-family:var(--display);font-size:clamp(40px,9vw,64px);background:linear-gradient(90deg,#9be0ff,#4EA8DE);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.flip p{color:#cfe2f2;margin-top:8px;font-weight:600}
+
+/* generic light section */
+.sec{padding:78px 0}
+.sec.tint{background:var(--mist)}
+.sec .eyebrow{background:var(--ice-soft);color:var(--blue-deep)}
+
+/* empathy cards */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.ecard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 44px -34px rgba(20,30,50,.55)}
+.ecard .ph{aspect-ratio:4/5;overflow:hidden}
+.ecard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.ecard:hover .ph img{transform:scale(1.06)}
+.ecard .tx{padding:18px 18px 22px}
+.ecard .ic{font-size:22px}
+.ecard h4{font-size:17px;font-weight:800;margin:6px 0 6px}
+.ecard p{font-size:14px;color:var(--muted);line-height:1.65}
+.statline{margin-top:34px;background:#fff;border:1px dashed var(--blue);border-radius:16px;padding:18px 22px;text-align:center;color:var(--blue-deep);font-weight:700}
+.statline b{font-family:var(--display);color:var(--sun);font-size:22px;vertical-align:-2px}
+
+/* limits */
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.lim{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.lim .x{flex:0 0 28px;height:28px;border-radius:50%;background:#FFE7E0;color:#E0492A;display:grid;place-items:center;font-weight:900}
+.lim b{display:block;font-size:15px}
+.lim small{color:var(--muted);font-size:13px}
+
+/* ===== SOLUTION flip to COOL ===== */
+.cool{background:
+  radial-gradient(100% 60% at 50% 0%, rgba(78,168,222,.28), transparent 60%),
+  linear-gradient(180deg,#16233B,#101A2E);color:#fff;padding:84px 0}
+.cool .eyebrow{background:rgba(78,168,222,.16);color:#9be0ff}
+.cool h2.head{color:#fff}
+.cool .big-claim{font-family:var(--display);font-size:clamp(38px,8.5vw,68px);line-height:1.12;margin:6px 0}
+.cool .big-claim em{font-style:normal;color:var(--blue)}
+.product{margin:46px auto 0;max-width:560px;background:linear-gradient(160deg,#1d2c49,#16233B);border:1px solid rgba(120,170,220,.22);border-radius:28px;padding:40px 30px;text-align:center;position:relative;overflow:hidden}
+.product::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 18%,rgba(155,224,255,.18),transparent 70%);pointer-events:none}
+.fan{width:230px;height:130px;margin:0 auto 20px}
+.pill3{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pill3 span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.tagcap{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;color:#cfe2f2;padding:5px 10px;border-radius:999px}
+
+/* tech */
+.tech{display:grid;gap:16px;margin-top:42px}
+.tcard{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 50px -40px rgba(20,30,50,.6)}
+.tcard .ti{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--ice-soft)}
+.tcard h4{font-size:18px;font-weight:800}
+.tcard h4 b{color:var(--blue-deep)}
+.tcard p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* feature blocks */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.fcard{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--line);border-radius:20px;padding:26px 24px;position:relative;overflow:hidden}
+.fcard .n{font-family:var(--display);font-size:13px;color:#fff;background:var(--blue-deep);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;letter-spacing:0}
+.fcard .big{font-family:var(--display);font-size:clamp(30px,6vw,42px);color:var(--blue-deep);line-height:1.05;margin:14px 0 6px}
+.fcard h4{font-size:16px;font-weight:800;margin-bottom:6px}
+.fcard p{font-size:14px;color:var(--muted)}
+.fcard.span2{grid-column:1/-1;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}
+.fcard.span2 .big{color:var(--ice)}
+.fcard.span2 h4{color:#fff}.fcard.span2 p{color:#cdd9e8}
+
+/* scenarios */
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.scene{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4;box-shadow:0 20px 50px -38px rgba(20,30,50,.7)}
+.scene img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.scene:hover img{transform:scale(1.07)}
+.scene .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(12,18,30,.82));display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.scene .ov small{color:var(--ice);font-weight:700;font-size:12px;letter-spacing:.05em}
+.scene .ov b{font-size:16px;margin-top:3px}
+.scene .ov p{font-size:13px;color:#dbe6f1;margin-top:5px;line-height:1.55}
+
+/* compare table */
+.tablewrap{margin-top:40px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 54px -42px rgba(20,30,50,.6)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+table.cmp th,table.cmp td{padding:15px 14px;text-align:center;border-bottom:1px solid var(--line)}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:800}
+table.cmp thead th.us{background:linear-gradient(135deg,var(--blue-deep),var(--blue))}
+table.cmp td.lab{text-align:left;font-weight:800;background:var(--mist)}
+table.cmp td.us{background:#EAF6FB;font-weight:800;color:var(--blue-deep)}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp .o{color:#B9C2CE}
+
+/* trust */
+.trust .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.nums .ncard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 18px;text-align:center;box-shadow:0 18px 46px -38px rgba(20,30,50,.6)}
+.nums .v{font-family:var(--display);font-size:clamp(34px,7vw,46px);color:var(--blue-deep);line-height:1}
+.nums small{display:block;color:var(--muted);font-size:13px;margin-top:8px;font-weight:600}
+.trust .quote{margin-top:30px;font-family:var(--serif);font-size:18px;line-height:1.8;color:var(--ink);background:var(--ice-soft);border-left:4px solid var(--blue);border-radius:0 16px 16px 0;padding:24px 26px}
+.checks{margin-top:26px;display:grid;gap:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+.chk i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-style:normal;margin-top:2px}
+
+/* rewards */
+.rew{background:var(--navy);color:#fff;padding:84px 0}
+.rew .eyebrow{background:rgba(255,178,62,.16);color:var(--amber)}
+.rew h2.head{color:#fff}
+.rew .price-from{color:#9fb3c8;margin-top:10px;font-weight:600}
+.rew .price-from s{color:#6b7d92}
+.rgrid{display:grid;gap:14px;margin-top:34px}
+.rcard{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:linear-gradient(160deg,#1b2a47,#16233B);border:1px solid rgba(120,170,220,.18);border-radius:18px;padding:22px 24px;transition:transform .25s,border-color .25s}
+.rcard:hover{transform:translateY(-3px);border-color:var(--blue)}
+.rcard.best{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.rcard .tag{font-size:12px;font-weight:800;color:var(--amber);letter-spacing:.04em}
+.rcard h4{font-size:17px;margin:4px 0 4px;font-weight:800}
+.rcard p{font-size:13.5px;color:#aebfd2}
+.rcard .pr{text-align:right;white-space:nowrap}
+.rcard .pr .dc{color:var(--amber);font-weight:800;font-size:13px}
+.rcard .pr .amt{font-family:var(--display);font-size:24px}
+.rcard .pr s{display:block;color:#6b7d92;font-size:13px}
+.gift{margin-top:20px;text-align:center;color:#cfe2f2;font-size:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,178,62,.4);border-radius:14px;padding:14px}
+.gift b{color:var(--amber)}
+
+/* funds + timeline */
+.funds{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:center;margin-top:40px}
+.donut{width:200px;height:200px;border-radius:50%;margin:0 auto;position:relative;
+  background:conic-gradient(var(--blue-deep) 0 45%, var(--blue) 45% 70%, var(--amber) 70% 85%, #C9D6E4 85% 100%)}
+.donut::after{content:"";position:absolute;inset:26px;background:#fff;border-radius:50%}
+.donut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:1}
+.donut .c b{font-family:var(--display);font-size:22px;color:var(--navy);display:block}
+.donut .c small{font-size:11px;color:var(--muted)}
+.legend{display:grid;gap:10px}
+.lg{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.lg .dot{width:13px;height:13px;border-radius:4px}
+.lg small{margin-left:auto;color:var(--muted);font-weight:700}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.rd{background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.rd .s{font-family:var(--display);color:var(--blue-deep);font-size:15px}
+.rd b{display:block;font-size:15px;margin-top:6px}
+.rd small{color:var(--muted);font-size:12.5px}
+
+/* story */
+.story{background:linear-gradient(180deg,#FFF6EC,#fff);padding:80px 0}
+.story .eyebrow{background:#FFE2C7;color:#C2541C}
+.story .body{font-family:var(--serif);font-size:18px;line-height:1.95;color:#2b3242;margin-top:26px}
+.story .body p{margin-bottom:16px}
+.story .sign{margin-top:22px;font-weight:800;color:var(--navy)}
+.story .name{font-family:var(--display);font-size:26px;letter-spacing:.16em;color:var(--sun);margin-top:6px}
+
+/* faq */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:20px 22px;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{color:var(--blue-deep);font-family:var(--display);margin-right:6px}
+.faq summary .pm{color:var(--blue);font-size:22px;transition:transform .25s;flex:0 0 auto}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq .ans{padding:0 22px 22px;color:var(--muted);font-size:14.5px;line-height:1.75}
+
+/* closing */
+.closing{background:radial-gradient(120% 80% at 50% 120%,rgba(78,168,222,.3),transparent 60%),linear-gradient(180deg,#101A2E,#0C1424);color:#fff;text-align:center;padding:90px 0 100px}
+.closing h2{font-family:var(--display);font-size:clamp(30px,7vw,52px);line-height:1.2}
+.closing p{color:#cfe2f2;margin:22px auto 0;max-width:460px}
+.closing .emblem{width:64px;height:64px;margin-bottom:18px}
+.closing .cta-big{display:inline-block;margin-top:34px;background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;font-weight:800;font-size:18px;padding:18px 46px;border-radius:999px;text-decoration:none;box-shadow:0 20px 40px -16px rgba(78,168,222,.6);transition:transform .2s}
+.closing .cta-big:hover{transform:translateY(-3px)}
+
+/* footer note */
+.foot{background:#0C1424;color:#5f6f86;text-align:center;font-size:12px;padding:26px 16px;line-height:1.8}
+
+/* sticky funding bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.sticky.show{transform:none}
+.sticky .in{max-width:var(--maxw);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px}
+.sticky .meta{flex:1;min-width:0}
+.sticky .pct{font-family:var(--display);color:var(--blue-deep);font-size:20px;line-height:1}
+.sticky .amt{font-size:13px;color:var(--muted);font-weight:600}
+.sticky .amt b{color:var(--ink)}
+.sticky .barbg{height:6px;background:var(--mist);border-radius:999px;margin-top:7px;overflow:hidden}
+.sticky .barbg i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue-deep),var(--blue));border-radius:999px}
+.sticky a.cta{background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;font-weight:800;padding:14px 26px;border-radius:14px;text-decoration:none;white-space:nowrap;font-size:15px}
+
+@media(max-width:680px){
+  .cards3,.scenes{grid-template-columns:1fr 1fr}
+  .feat,.limits{grid-template-columns:1fr}
+  .thermo-row{grid-template-columns:1fr;text-align:center}
+  .funds{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr}
+  .sticky .amt{display:none}
+}
+@media(max-width:460px){ .cards3,.scenes{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="announce">🔥 와디즈 오픈 예정 · 알림신청 시 <b>슈퍼얼리버드 41% 할인</b> 우선 안내</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFC85C"/><stop offset="1" stop-color="#FF7A33"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#BFE3F2"/><stop offset="1" stop-color="#4EA8DE"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#g1)" stroke-width="3" stroke-linecap="round">
+        <line x1="50" y1="6" x2="50" y2="16"/><line x1="78" y1="14" x2="72" y2="22"/>
+        <line x1="92" y1="40" x2="83" y2="43"/><line x1="22" y1="14" x2="28" y2="22"/>
+        <line x1="8" y1="40" x2="17" y2="43"/>
+      </g>
+      <circle cx="50" cy="50" r="30" fill="url(#g1)" opacity=".25"/>
+      <path d="M50 22a28 28 0 1 0 22 45A24 24 0 1 1 50 22z" fill="url(#g2)"/>
+    </svg>
+    <div class="brand-logo">SOLUNA</div>
+    <div class="brand-tag">태양 아래에서도, 달빛처럼 시원하게</div>
+    <h1>잠깐 두고 내린 <span class="hot">5분</span>,<br>우리 아이에겐 <span class="hot">40℃</span>였습니다.</h1>
+    <p class="sub">가리기만 하는 썬쉐이드는 그만.<br>펼치는 순간 차 안을 <b>6~8℃ 식혀주는</b> 차량용 냉각 썬쉐이드</p>
+    <div class="badges">
+      <span class="badge">🏆 한양대 창업동아리 개발</span>
+      <span class="badge">🧊 PCM 냉각 기술</span>
+      <span class="badge">⏱ 10초 원터치 설치</span>
+    </div>
+    <div class="scroll-hint">SCROLL<span></span></div>
+  </div>
+</header>
+
+<!-- ================= DATA / HEAT ================= -->
+<section class="heat">
+  <div class="wrap">
+    <span class="eyebrow reveal">주차 5분의 진실</span>
+    <h2 class="head reveal d1">외부 기온 30℃의 여름날,<br>시동을 끈 차 안은 이렇게 변합니다.</h2>
+
+    <div class="thermo-row reveal d2">
+      <div class="thermo">
+        <div class="tube"><div class="fill"></div></div>
+        <div class="bulb"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl"><small>주차 직후</small><div class="bar"><i style="--w:30%"></i></div><div class="t">30℃</div></div>
+        <div class="tl"><small>5분 후</small><div class="bar"><i style="--w:62%"></i></div><div class="t">41℃</div></div>
+        <div class="tl"><small>15분 후</small><div class="bar"><i style="--w:82%"></i></div><div class="t">49℃</div></div>
+        <div class="tl"><small>30분 후</small><div class="bar"><i style="--w:100%"></i></div><div class="t">55℃+</div></div>
+      </div>
+    </div>
+
+    <div class="flip reveal d2">
+      <div class="k">6~8℃ ↓</div>
+      <p>솔루나를 펼치면, 같은 조건에서 차 안이 더 시원합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EMPATHY ================= -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">왜 필요할까요</span>
+    <h2 class="head reveal d1">"잠깐인데 괜찮겠지…"<br>그 잠깐이, 가장 위험합니다.</h2>
+    <div class="cards3">
+      <div class="ecard reveal d1">
+        <div class="ph"><img src="images/baby-seat.jpg" alt="카시트에 앉은 아기"></div>
+        <div class="tx"><div class="ic">👶</div><h4>아이를 키우는 부모님</h4>
+        <p>편의점에 잠깐, 짐 정리 잠깐. 아이가 탄 차 안은 5분 만에 40℃를 넘습니다. 체온 조절이 미숙한 영·유아에게 고온은 생각보다 위험합니다.</p></div>
+      </div>
+      <div class="ecard reveal d2">
+        <div class="ph"><img src="images/dog-window.jpg" alt="차 안의 반려견"></div>
+        <div class="tx"><div class="ic">🐶</div><h4>반려동물 보호자</h4>
+        <p>"창문 살짝 열어뒀으니 괜찮겠지." 하지만 강아지·고양이는 땀샘이 거의 없어 차량 내 온열 스트레스에 사람보다 훨씬 취약합니다.</p></div>
+      </div>
+      <div class="ecard reveal d3">
+        <div class="ph"><img src="images/driver.jpg" alt="여름철 운전자"></div>
+        <div class="tx"><div class="ic">🚗</div><h4>매일 운전하는 직장인</h4>
+        <p>한낮에 세워둔 차로 돌아오면 핸들은 뜨겁고 시트는 화끈. 에어컨을 한참 틀어도 출발까지 5분은 그냥 버려집니다.</p></div>
+      </div>
+    </div>
+    <div class="statline reveal d2">📊 기상청 기준, 최근 5년 국내 연평균 폭염일수는 <b>18.5일</b> — 10년 전의 약 1.5배. 여름은 점점 더 길고, 더 뜨거워지고 있습니다.</div>
+  </div>
+</section>
+
+<!-- ================= LIMITS ================= -->
+<section class="sec tint">
+  <div class="wrap">
+    <span class="eyebrow reveal">기존 제품의 한계</span>
+    <h2 class="head reveal d1">일반 썬쉐이드는<br>'가리는 것'까지만 합니다.</h2>
+    <div class="limits">
+      <div class="lim reveal d1"><div class="x">✕</div><div><b>온도는 그대로</b><small>햇빛은 가려도 이미 갇힌 열은 못 낮춥니다.</small></div></div>
+      <div class="lim reveal d1"><div class="x">✕</div><div><b>금방 떨어짐</b><small>흡착판은 더위에 힘없이 툭.</small></div></div>
+      <div class="lim reveal d2"><div class="x">✕</div><div><b>설치가 번거로움</b><small>모서리 맞추다 보면 땀이 납니다.</small></div></div>
+      <div class="lim reveal d2"><div class="x">✕</div><div><b>보관이 애물단지</b><small>트렁크를 다 차지하는 부피.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTION (cool flip) ================= -->
+<section class="cool">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow reveal">SOLUTION</span>
+    <div class="big-claim reveal d1">가리지 않습니다.<br><em>식혀 드립니다.</em></div>
+    <p class="lead reveal d2" style="color:#cfe2f2;max-width:520px;margin-left:auto;margin-right:auto">차 안의 열을 직접 흡수하는 냉각 코팅 ＋ 햇빛을 반사하는 차단 원단 ＋ 우산처럼 펼치는 10초 설치. 솔루나는 이 셋을 하나로 합쳤습니다.</p>
+
+    <div class="product reveal d2">
+      <span class="tagcap">CONCEPT</span>
+      <svg class="fan" viewBox="0 0 230 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="fanG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#BFE3F2"/><stop offset="1" stop-color="#4EA8DE"/></linearGradient></defs>
+        <path d="M115 122 A100 100 0 0 1 15 22 L115 122 Z" fill="url(#fanG)" opacity=".95"/>
+        <path d="M115 122 A100 100 0 0 1 215 22 L115 122 Z" fill="url(#fanG)" opacity=".8"/>
+        <g stroke="#16233B" stroke-width="1.4" opacity=".5">
+          <line x1="115" y1="122" x2="15" y2="22"/><line x1="115" y1="122" x2="60" y2="6"/>
+          <line x1="115" y1="122" x2="115" y2="0"/><line x1="115" y1="122" x2="170" y2="6"/>
+          <line x1="115" y1="122" x2="215" y2="22"/>
+        </g>
+        <circle cx="115" cy="122" r="6" fill="#16233B"/>
+      </svg>
+      <div class="pill3">
+        <span>🧊 PCM 냉각</span><span>☀️ 열 반사 차단</span><span>☂️ 우산형 원터치</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH ================= -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">3대 핵심 기술</span>
+    <h2 class="head reveal d1">솔루나가 시원한 이유, 3가지.</h2>
+    <div class="tech">
+      <div class="tcard reveal d1"><div class="ti">🧊</div><div>
+        <h4>① PCM 냉각 코팅 — 열을 <b>흡수</b>합니다</h4>
+        <p>PCM(상변화물질)은 일정 온도에서 열을 빨아들이며 상태가 변하는 소재입니다. 얼음이 녹으며 주변을 시원하게 하는 원리로, 실내 온도를 6~8℃ 낮춥니다.</p></div></div>
+      <div class="tcard reveal d2"><div class="ti">☀️</div><div>
+        <h4>② 열 반사 원단 — 햇빛을 <b>되돌려</b> 보냅니다</h4>
+        <p>알루미늄 증착 반사층이 자외선과 복사열을 반사해 UV 99% 차단, 차 안으로 들어오는 열 자체를 원천 차단합니다.</p></div></div>
+      <div class="tcard reveal d3"><div class="ti">☂️</div><div>
+        <h4>③ 우산형 원터치 프레임 — <b>10초</b>면 끝</h4>
+        <p>우산처럼 한 번에 촥! 펼쳐지는 구조. 한 손으로 10초 안에 설치·철거하고, 접으면 가방에 쏙 들어갑니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="sec tint">
+  <div class="wrap">
+    <span class="eyebrow reveal">특별한 5가지</span>
+    <h2 class="head reveal d1">솔루나가 다른 이유.</h2>
+    <div class="feat">
+      <div class="fcard reveal d1"><div class="n">01</div><div class="big">6~8℃<span style="font-size:.5em">↓</span></div><h4>진짜로 낮춥니다</h4><p>단순 차광이 아닌, PCM이 열을 흡수해 체감 온도를 실질적으로 떨어뜨립니다.</p></div>
+      <div class="fcard reveal d2"><div class="n">02</div><div class="big">2시간+</div><h4>시원함이 이어집니다</h4><p>PCM 잠열 효과로 한 번 펼치면 2시간 이상 냉감이 지속됩니다.</p></div>
+      <div class="fcard reveal d1"><div class="n">03</div><div class="big">10초</div><h4>우산처럼 설치 끝</h4><p>복잡한 흡착·고정 없이 펼치기만. 철거도 똑같이 10초.</p></div>
+      <div class="fcard reveal d2"><div class="n">04</div><div class="big">500g</div><h4>가방에도 쏙</h4><p>경량 알루미늄 프레임 + 접이식 구조로 들고 다니기 부담 없습니다.</p></div>
+      <div class="fcard span2 reveal d1"><div class="n">05</div><div class="big">UV 99% 차단</div><h4>사람도, 차도 보호합니다</h4><p>대시보드 변색, 전자기기 손상, 핸들 화상까지 막아줍니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCENES ================= -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">이렇게 쓰세요</span>
+    <h2 class="head reveal d1">당신의 여름에, 솔루나.</h2>
+    <div class="scenes">
+      <div class="scene reveal d1"><img src="images/baby-buckle.jpg" alt="아이 하원길"><div class="ov"><small>SCENE 1</small><b>아이 하원길</b><p>어린이집 앞 5분 주차. 아이를 태울 때 차 안이 후끈하지 않습니다.</p></div></div>
+      <div class="scene reveal d2"><img src="images/dog-car.jpg" alt="반려견과 나들이"><div class="ov"><small>SCENE 2</small><b>반려견과 나들이</b><p>잠깐 음료 사러 간 사이, 차 안을 시원하게 지켜줍니다.</p></div></div>
+      <div class="scene reveal d3"><img src="images/car-outdoor.jpg" alt="한낮 출장 주차"><div class="ov"><small>SCENE 3</small><b>한낮 출장 주차</b><p>땡볕 주차장에서도, 돌아왔을 때 핸들이 뜨겁지 않습니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="sec tint">
+  <div class="wrap">
+    <span class="eyebrow reveal">한눈에 보는 차이</span>
+    <h2 class="head reveal d1">일반 썬쉐이드 vs 솔루나</h2>
+    <div class="tablewrap reveal d1">
+      <table class="cmp">
+        <thead><tr><th>비교 항목</th><th>일반 썬쉐이드</th><th class="us">🌞🌙 솔루나</th></tr></thead>
+        <tbody>
+          <tr><td class="lab">냉각 기능</td><td class="o">단순 차광</td><td class="us">PCM 냉각 6~8℃↓</td></tr>
+          <tr><td class="lab">냉감 지속</td><td class="o">거의 없음</td><td class="us">2시간 이상</td></tr>
+          <tr><td class="lab">설치</td><td class="o">흡착·고정, 번거로움</td><td class="us">우산형 10초</td></tr>
+          <tr><td class="lab">휴대성</td><td class="o">부피 큼</td><td class="us">500g 접이식</td></tr>
+          <tr><td class="lab">UV 차단</td><td class="o">제품마다 편차</td><td class="us">99% 차단</td></tr>
+          <tr><td class="lab">경험</td><td class="o">그늘만 제공</td><td class="us">시각+촉각(냉감)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="sec trust">
+  <div class="wrap">
+    <span class="eyebrow reveal">느낌이 아니라, 데이터입니다</span>
+    <h2 class="head reveal d1">소비자가 먼저 원했습니다.</h2>
+    <div class="nums">
+      <div class="ncard reveal d1"><div class="v" data-count="50">0</div><small>직접 인터뷰한 보호자·운전자</small></div>
+      <div class="ncard reveal d2"><div class="v"><span data-count="76">0</span>%</div><small>"온도 저하"를 1순위로 꼽음</small></div>
+      <div class="ncard reveal d3"><div class="v"><span data-count="2000">0</span>+</div><small>접이 내구성 테스트(회)</small></div>
+    </div>
+    <div class="quote reveal d2">"썬쉐이드를 쳤는데도 왜 이렇게 더울까?"<br>— 우리가 솔루나를 시작한 첫 질문입니다.</div>
+    <div class="checks">
+      <div class="chk reveal d1"><i>✓</i><div><b>자체 실험으로 검증</b> — 실차 환경 시간대별 온도 측정, 미사용 대비 6~8℃ 하락 확인.</div></div>
+      <div class="chk reveal d2"><i>✓</i><div><b>안전성 최우선</b> — PCM 인체·차량 실내 공기질 안전성을 공인 시험기관(KCL·KOTITI) 및 국제 기준(RoHS)에 맞춰 검증.</div></div>
+      <div class="chk reveal d3"><i>✓</i><div><b>한양대학교 창업동아리 SOLUNA 팀</b> — 소재·설계·마케팅 전공 5인이 "안심하고 탈 수 있는 차"를 목표로 모였습니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REWARDS ================= -->
+<section class="rew" id="reward">
+  <div class="wrap">
+    <span class="eyebrow reveal">펀딩가로 가장 먼저</span>
+    <h2 class="head reveal d1">리워드 구성</h2>
+    <div class="price-from reveal d1">정식 출시가 <s>49,000원</s> → 펀딩 한정가</div>
+    <div class="rgrid">
+      <div class="rcard best reveal d1"><div><div class="tag">🌟 슈퍼 얼리버드 · 100개 한정</div><h4>솔루나 1개 + 전용 파우치</h4><p>가장 먼저, 가장 저렴하게.</p></div><div class="pr"><div class="dc">41% OFF</div><div class="amt">29,000<span style="font-size:13px">원</span></div><s>49,000원</s></div></div>
+      <div class="rcard reveal d2"><div><div class="tag">⏰ 얼리버드 · 200개 한정</div><h4>솔루나 1개 + 전용 파우치</h4><p>얼리버드 한정 수량.</p></div><div class="pr"><div class="dc">33% OFF</div><div class="amt">33,000<span style="font-size:13px">원</span></div><s>49,000원</s></div></div>
+      <div class="rcard reveal d1"><div><div class="tag">🚗 1+1 패밀리 세트</div><h4>솔루나 2개 + 파우치 2개</h4><p>차가 두 대라면, 가족과 함께.</p></div><div class="pr"><div class="dc">40% OFF</div><div class="amt">59,000<span style="font-size:13px">원</span></div><s>98,000원</s></div></div>
+      <div class="rcard reveal d2"><div><div class="tag">🎁 선물용 4개 세트</div><h4>솔루나 4개 + 파우치 4개</h4><p>가장 합리적인 선택.</p></div><div class="pr"><div class="dc">44% OFF</div><div class="amt">109,000<span style="font-size:13px">원</span></div><s>196,000원</s></div></div>
+    </div>
+    <div class="gift reveal d2">🎉 펀딩 한정 — 전 리워드 <b>전용 보관 파우치 무료 증정</b> + 후기 작성 시 차량용 방향제 추가 증정</div>
+  </div>
+</section>
+
+<!-- ================= FUNDS + ROADMAP ================= -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">투명하게 약속합니다</span>
+    <h2 class="head reveal d1">펀딩금은 이렇게 쓰입니다.</h2>
+    <div class="funds reveal d1">
+      <div class="donut"><div class="c"><div><b>100%</b><small>첫 양산을 위해</small></div></div></div>
+      <div class="legend">
+        <div class="lg"><span class="dot" style="background:var(--blue-deep)"></span>양산 금형·생산 셋업<small>45%</small></div>
+        <div class="lg"><span class="dot" style="background:var(--blue)"></span>원단·PCM 코팅 조달<small>25%</small></div>
+        <div class="lg"><span class="dot" style="background:var(--amber)"></span>안전성·성능 인증<small>15%</small></div>
+        <div class="lg"><span class="dot" style="background:#C9D6E4"></span>포장·배송 및 운영<small>15%</small></div>
+      </div>
+    </div>
+    <div class="road">
+      <div class="rd reveal d1"><div class="s">STEP 1</div><b>펀딩 종료</b><small>D-day</small></div>
+      <div class="rd reveal d2"><div class="s">STEP 2</div><b>양산·품질 검수</b><small>+6주</small></div>
+      <div class="rd reveal d3"><div class="s">STEP 3</div><b>순차 배송 시작</b><small>+8주</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="story">
+  <div class="wrap">
+    <span class="eyebrow reveal">우리가 만든 이유</span>
+    <h2 class="head reveal d1">작은 가족을 지키고 싶었습니다.</h2>
+    <div class="body reveal d2">
+      <p>어느 여름, 팀원 한 명이 잠깐 차에 다녀온 사이 뒷좌석 반려견이 헐떡이는 걸 보고 가슴이 철렁했습니다. "썬쉐이드를 쳤는데도 왜 이렇게 더울까?"</p>
+      <p>찾아보니 대부분의 썬쉐이드는 <b>햇빛을 가릴 뿐, 온도는 낮추지 못한다</b>는 사실을 알게 됐습니다. 그래서 소재공학·디자인을 전공한 친구들이 모여, '가리는 것'을 넘어 '식히는' 썬쉐이드를 직접 만들기로 했습니다.</p>
+      <p>태양(Sol)을 막고 달빛(Luna)처럼 시원한 실내를 선물하자 — 그 마음을 담아 이름을 지었습니다.</p>
+    </div>
+    <div class="sign reveal d3">— 한양대학교 창업동아리</div>
+    <div class="name reveal d3">SOLUNA TEAM</div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec tint faq">
+  <div class="wrap">
+    <span class="eyebrow reveal">궁금증을 미리 풀어드려요</span>
+    <h2 class="head reveal d1">자주 묻는 질문</h2>
+    <div style="margin-top:34px">
+      <details class="reveal d1"><summary><span><span class="q">Q.</span>모든 차종에 맞나요?</span><span class="pm">+</span></summary><div class="ans">경차부터 SUV까지 호환되는 멀티 패널 설계입니다. 차종별 권장 사이즈는 구매 옵션에서 안내드립니다.</div></details>
+      <details class="reveal d1"><summary><span><span class="q">Q.</span>충전이나 전기가 필요한가요?</span><span class="pm">+</span></summary><div class="ans">전혀 필요 없습니다. PCM은 외부 전원 없이 온도 변화만으로 작동합니다.</div></details>
+      <details class="reveal d2"><summary><span><span class="q">Q.</span>냉감 효과는 다시 쓸 수 있나요?</span><span class="pm">+</span></summary><div class="ans">네. 그늘에 두면 PCM이 다시 '충전(재결정화)'되어 반복 사용할 수 있습니다.</div></details>
+      <details class="reveal d2"><summary><span><span class="q">Q.</span>PCM 소재, 안전한가요?</span><span class="pm">+</span></summary><div class="ans">캡슐화 공정으로 누출을 막았으며, 인체·차량 실내 안전성 검증을 진행합니다.</div></details>
+      <details class="reveal d3"><summary><span><span class="q">Q.</span>세탁·관리는 어떻게 하나요?</span><span class="pm">+</span></summary><div class="ans">표면을 부드러운 천으로 닦아 관리하세요. 발수·방오 코팅으로 오염에 강합니다.</div></details>
+      <details class="reveal d3"><summary><span><span class="q">Q.</span>배송은 언제 받나요?</span><span class="pm">+</span></summary><div class="ans">펀딩 종료 후 약 8주 내 순차 배송됩니다. (위 배송 로드맵 참고)</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing">
+  <div class="wrap">
+    <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="50" cy="50" r="30" fill="url(#g1)" opacity=".22"/>
+      <path d="M50 22a28 28 0 1 0 22 45A24 24 0 1 1 50 22z" fill="url(#g2)"/>
+    </svg>
+    <h2>이번 여름,<br>함께 지켜주세요.</h2>
+    <p>우리가 사랑하는 사람과 곁의 작은 가족을 위해. 여러분의 펀딩이 첫 양산을 만들고, 더 많은 차 안을 시원하게 합니다.</p>
+    <a class="cta-big" href="#reward">🌞🌙 펀딩 참여하기</a>
+  </div>
+</section>
+
+<div class="foot">
+  SOLUNA · 한양대학교 창업동아리 가상 펀딩 상세페이지 (포트폴리오/실습용)<br>
+  ※ 본 페이지의 성능 수치는 컨셉 단계 목표값이며, 실제 판매용이 아닙니다. 이미지 출처: Pexels(무료·상업적 사용 가능)
+</div>
+
+<!-- ================= STICKY BAR ================= -->
+<div class="sticky" id="sticky">
+  <div class="in">
+    <div class="meta">
+      <span class="pct">1,288%</span> <span class="amt"><b>38,640,000원</b> 모금 · 후원 1,047명 · 13일 남음</span>
+      <div class="barbg"><i></i></div>
+    </div>
+    <a class="cta" href="#reward">펀딩하기</a>
+  </div>
+</div>
+
+<script>
+// scroll reveal
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// thermometer + bars
+const heatIO=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  document.querySelector('.thermo')?.classList.add('in');
+  document.querySelectorAll('.tl').forEach((t,i)=>setTimeout(()=>t.classList.add('in'),i*180));
+  heatIO.disconnect();
+}})},{threshold:.4});
+const tr=document.querySelector('.thermo-row'); if(tr) heatIO.observe(tr);
+
+// count up
+function countUp(el){
+  const target=+el.dataset.count, dur=1400, t0=performance.now();
+  function step(now){const p=Math.min((now-t0)/dur,1);const v=Math.floor(p*target);
+    el.textContent=v.toLocaleString('ko-KR'); if(p<1)requestAnimationFrame(step); else el.textContent=target.toLocaleString('ko-KR');}
+  requestAnimationFrame(step);
+}
+const cIO=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cIO.unobserve(e.target)}})},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cIO.observe(el));
+
+// sticky bar after hero
+const sticky=document.getElementById('sticky'), hero=document.querySelector('.hero');
+const sIO=new IntersectionObserver((es)=>{es.forEach(e=>{ sticky.classList.toggle('show', !e.isIntersecting); })},{threshold:0});
+sIO.observe(hero);
+</script>
+</body>
+</html>
